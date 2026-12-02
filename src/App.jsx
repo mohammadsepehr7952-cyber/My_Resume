@@ -64,7 +64,7 @@ export default function App() {
             </div>
             <Socials />
           </div>
-          <img className="portrait" data-enter src="/img/me.webp" alt={L.name} width="400" height="500" />
+          <img className="portrait" data-enter src={`${import.meta.env.BASE_URL}img/me.webp`} alt={L.name} width="400" height="500" />
         </section>
 
         <section id="about" className="wrap block">
@@ -85,7 +85,7 @@ export default function App() {
           <div className="grid">
             {shown.map(p => (
               <article key={p.id} className="card">
-                <img src={`/img/${p.img}.webp`} alt={p[lang].title} loading="lazy" />
+                <img src={`${import.meta.env.BASE_URL}img/${p.img}.webp`} alt={p[lang].title} loading="lazy" />
                 <div className="body">
                   <h3>{p[lang].title}</h3>
                   <p>{p[lang].text}</p>
