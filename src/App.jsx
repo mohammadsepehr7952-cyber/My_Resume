@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp } from 'react-icons/fa6';
 import { SiKaggle } from 'react-icons/si';
 import { MdEmail, MdDarkMode, MdLightMode } from 'react-icons/md';
-import { links, skills, projects, t } from './data.js';
+import { links, skills, projects, portrait, t } from './data.js';
 
 const icons = [
   ['github', FaGithub, 'GitHub'], ['linkedin', FaLinkedinIn, 'LinkedIn'], ['kaggle', SiKaggle, 'Kaggle'],
@@ -64,7 +64,9 @@ export default function App() {
             </div>
             <Socials />
           </div>
-          <img className="portrait" data-enter src={`${import.meta.env.BASE_URL}img/me.webp`} alt={L.name} width="400" height="500" />
+          <div className={`arch${portrait.cutout ? ' cutout' : ''}`} data-enter>
+            <img src={`${import.meta.env.BASE_URL}img/${portrait.file}`} alt={L.name} width="400" height="500" />
+          </div>
         </section>
 
         <section id="about" className="wrap block">

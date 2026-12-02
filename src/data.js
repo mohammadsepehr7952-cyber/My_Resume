@@ -48,3 +48,6 @@ export const t = {
     projectsT: 'Projects', all: 'All', ml: 'Machine learning', web: 'Web design', live: 'Visit site',
     contactT: 'Contact', contactText: 'For work or questions, message me on whichever channel suits you.', lang: 'فارسی', theme: 'Toggle theme' }
 };
+
+// Hero image. When you have a background-removed PNG, put it in public/img, set file to its name and cutout to true.
+export const portrait = { file: 'me.webp', cutout: false };
