@@ -50,4 +50,4 @@ export const t = {
 };
 
 // Hero image. When you have a background-removed PNG, put it in public/img, set file to its name and cutout to true.
-export const portrait = { file: 'me.webp', cutout: false };
+export const portrait = { file: 'me-cutout.png', cutout: true };
