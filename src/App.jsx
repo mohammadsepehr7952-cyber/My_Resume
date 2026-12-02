@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
-import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp } from 'react-icons/fa6';
-import { SiKaggle } from 'react-icons/si';
-import { MdEmail, MdDarkMode, MdLightMode } from 'react-icons/md';
-import { links, skills, projects, portrait, t } from './data.js';
+import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp, FaKaggle } from 'react-icons/fa6';
+import { MdEmail, MdDarkMode, MdLightMode, MdClose, MdChevronLeft, MdChevronRight, MdPhotoLibrary } from 'react-icons/md';
+import { links, skills, projects, certs, portrait, t } from './data.js';
 
 const icons = [
-  ['github', FaGithub, 'GitHub'], ['linkedin', FaLinkedinIn, 'LinkedIn'], ['kaggle', SiKaggle, 'Kaggle'],
+  ['github', FaGithub, 'GitHub'], ['linkedin', FaLinkedinIn, 'LinkedIn'], ['kaggle', FaKaggle, 'Kaggle'],
   ['instagram', FaInstagram, 'Instagram'], ['telegram', FaTelegram, 'Telegram'],
   ['whatsapp', FaWhatsapp, 'WhatsApp'], ['email', MdEmail, 'Email']
 ];
-
+const img = name => `${import.meta.env.BASE_URL}img/${name}.webp`;
 const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -23,10 +22,39 @@ function Socials() {
   );
 }
 
+function Lightbox({ items, start, onClose, L }) {
+  const [i, setI] = useState(start);
+  const n = items.length;
+  const go = d => setI(v => (v + d + n) % n);
+  useEffect(() => {
+    const key = e => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', key);
+    return () => { window.removeEventListener('keydown', key); document.body.style.overflow = prev; };
+  }, []);
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={items[i].alt} onClick={onClose}>
+      <button className="lb-btn lb-close" onClick={onClose} aria-label={L.close} autoFocus><MdClose aria-hidden="true" /></button>
+      {n > 1 && <button className="lb-btn lb-prev" onClick={e => { e.stopPropagation(); go(-1); }} aria-label={L.prev}><MdChevronLeft aria-hidden="true" /></button>}
+      <figure onClick={e => e.stopPropagation()}>
+        <img src={items[i].src} alt={items[i].alt} />
+        <figcaption>{items[i].alt} <span>{i + 1} / {n}</span></figcaption>
+      </figure>
+      {n > 1 && <button className="lb-btn lb-next" onClick={e => { e.stopPropagation(); go(1); }} aria-label={L.next}><MdChevronRight aria-hidden="true" /></button>}
+    </div>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => read('lang', 'fa'));
   const [theme, setTheme] = useState(() => read('theme', 'dark'));
   const [filter, setFilter] = useState('all');
+  const [box, setBox] = useState(null);
   const L = t[lang];
 
   useEffect(() => {
@@ -36,13 +64,16 @@ export default function App() {
   }, [lang, theme]);
 
   const shown = projects.filter(p => filter === 'all' || p.type === filter);
+  const openProject = p => setBox({ start: 0, items: Array.from({ length: p.shots }, (_, k) => ({ src: img(`${p.id}-${k + 1}`), alt: p[lang].title })) });
+  const certItems = certs.map(c => ({ src: img(`cert-${c.id}`), alt: `${c[lang === 'fa' ? 'fa' : 'en']} (${L.issuer})` }));
+  const fmt = d => new Date(d).toLocaleDateString(lang === 'fa' ? 'fa-IR-u-ca-gregory' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
     <>
       <header className="bar">
         <a className="brand" href="#top">MSR</a>
         <nav aria-label="Main">
-          <a href="#about">{L.nav.about}</a><a href="#projects">{L.nav.projects}</a><a href="#contact">{L.nav.contact}</a>
+          <a href="#about">{L.nav.about}</a><a href="#projects">{L.nav.projects}</a><a href="#certificates">{L.nav.certs}</a><a href="#contact">{L.nav.contact}</a>
         </nav>
         <div className="tools">
           <button className="ghost" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>{L.lang}</button>
@@ -87,7 +118,10 @@ export default function App() {
           <div className="grid">
             {shown.map(p => (
               <article key={p.id} className="card">
-                <img src={`${import.meta.env.BASE_URL}img/${p.img}.webp`} alt={p[lang].title} loading="lazy" />
+                <button className="shot" onClick={() => openProject(p)} aria-label={`${p[lang].title}: ${p.shots} ${L.photos}`}>
+                  <img src={img(`${p.id}-1`)} alt="" loading="lazy" />
+                  <span className="badge"><MdPhotoLibrary aria-hidden="true" /> {p.shots} {L.photos}</span>
+                </button>
                 <div className="body">
                   <h3>{p[lang].title}</h3>
                   <p>{p[lang].text}</p>
@@ -99,6 +133,19 @@ export default function App() {
           </div>
         </section>
 
+        <section id="certificates" className="wrap block">
+          <h2>{L.certsT}</h2>
+          <div className="certs">
+            {certs.map((c, k) => (
+              <button key={c.id} className="cert" onClick={() => setBox({ start: k, items: certItems })}>
+                <img src={img(`cert-${c.id}`)} alt="" loading="lazy" />
+                <span className="cert-t">{c[lang]}</span>
+                <span className="cert-d">{L.issuer} · {fmt(c.date)}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
         <section id="contact" className="wrap block">
           <h2>{L.contactT}</h2>
           <p>{L.contactText}</p>
@@ -106,6 +153,7 @@ export default function App() {
         </section>
       </main>
       <footer className="wrap foot">© {new Date().getFullYear()} {L.name}</footer>
+      {box && <Lightbox items={box.items} start={box.start} onClose={() => setBox(null)} L={L} />}
     </>
   );
 }

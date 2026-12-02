@@ -12,38 +12,48 @@ export const links = {
 export const skills = ['Python', 'HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress', 'FastAPI', 'scikit-learn', 'XGBoost', 'LightGBM', 'CatBoost', 'Streamlit'];
 
 export const projects = [
-  { id: 'wine', type: 'ml', img: 'wine', demo: '',
+  { id: 'wine', type: 'ml', shots: 4, demo: '',
     tags: ['Python', 'scikit-learn', 'LightGBM', 'SMOTE', 'Optuna', 'Streamlit'],
     fa: { title: 'تشخیص کیفیت شراب قرمز', text: 'طبقه‌بندی کیفیت شراب بر پایه ۱۱ ویژگی شیمیایی. مقایسه ۹ مدل با تنظیم هایپرپارامتر، مدیریت نامتوازنی کلاس‌ها با SMOTE، مدل‌های Ensemble و Optuna، با اپ تعاملی Streamlit. بهترین مدل: LightGBM با F1 برابر ۰.۷۳.' },
     en: { title: 'Wine Quality (Red)', text: 'Wine quality classifier on 11 physicochemical features. Compares 9 tuned models, handles class imbalance with SMOTE, adds Ensemble models and Optuna, with an interactive Streamlit app. Best model: LightGBM (F1 = 0.73).' } },
-  { id: 'breast', type: 'ml', img: 'breast', demo: '',
+  { id: 'breast', type: 'ml', shots: 5, demo: '',
     tags: ['Python', 'scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit'],
     fa: { title: 'تشخیص سرطان سینه', text: 'طبقه‌بندی تومور خوش‌خیم و بدخیم بر پایه ۳۰ ویژگی. مقایسه ۸ مدل با GridSearchCV و ارزیابی با AUC و ماتریس درهم‌ریختگی. بهترین مدل: Logistic Regression با AUC برابر ۰.۹۹. پروژه آموزشی است و جایگزین تشخیص پزشکی نیست.' },
     en: { title: 'Breast Cancer Classification', text: 'Classifies tumors as benign or malignant from 30 features. Compares 8 models with GridSearchCV, evaluated by AUC and confusion matrix. Best: Logistic Regression (AUC = 0.99). Educational project, not a medical diagnosis tool.' } },
-  { id: 'heart', type: 'ml', img: 'heart', demo: '',
+  { id: 'heart', type: 'ml', shots: 5, demo: '',
     tags: ['Python', 'scikit-learn', 'LightGBM', 'Streamlit'],
     fa: { title: 'پیش‌بینی بیماری قلبی', text: 'پیش‌بینی بیماری قلبی از ۱۰ ویژگی بالینی. مقایسه ۸ مدل با GridSearchCV و ارزیابی با AUC. بهترین مدل: Logistic Regression با AUC برابر ۰.۹۰.' },
     en: { title: 'Heart Disease Prediction', text: 'Predicts heart disease from 10 clinical features. Compares 8 models with GridSearchCV, evaluated by AUC. Best: Logistic Regression (AUC = 0.90).' } },
-  { id: 'bafika', type: 'web', img: 'bafika', demo: 'https://bafika77.ir',
+  { id: 'bafika', type: 'web', shots: 6, demo: 'https://bafika77.ir',
     tags: ['HTML', 'CSS', 'JavaScript', 'FastAPI', 'Grok API'],
     fa: { title: 'bafika، فروشگاه آنلاین دست‌بافت', text: 'فروشگاه آنلاین فارسی و ریسپانسیو با دسته‌بندی محصولات، گالری تصویر، سبد خرید و اسلایدر. دستیار هوشمند با FastAPI و Grok اطلاعات محصولات را از منبع جداگانه می‌خواند.' },
     en: { title: 'bafika, handmade knitwear store', text: 'Persian, responsive online store with categories, image galleries, a cart and a slider. An AI shopping assistant built with FastAPI and Grok reads product data from a separate source.' } },
-  { id: 'payannameh', type: 'web', img: 'payannameh', demo: 'https://payannamehplus.ir',
+  { id: 'payannameh', type: 'web', shots: 11, demo: 'https://payannamehplus.ir',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP'],
     fa: { title: 'پایان‌نامه پلاس', text: 'وب‌سایت دو زبانه برای یک مجموعه خدمات علمی و پژوهشی، با پنل مدیریت PHP، حالت تاریک و روشن، تغییر زبان فارسی/انگلیسی و طراحی ریسپانسیو. روی هاست و دامنه واقعی منتشر شده.' },
     en: { title: 'Payannameh Plus', text: 'Bilingual website for an academic and research services business, with a PHP admin panel, dark/light mode, Persian/English switching and a responsive layout. Deployed on real hosting with its own domain.' } }
 ];
 
+export const certs = [
+  { id: 5, en: 'Intro to Machine Learning', fa: 'مقدمه‌ای بر یادگیری ماشین', date: '2026-09-15' },
+  { id: 6, en: 'Python', fa: 'پایتون', date: '2026-09-16' },
+  { id: 4, en: 'Intro to Programming', fa: 'مقدمه‌ای بر برنامه‌نویسی', date: '2026-09-16' },
+  { id: 7, en: 'Intermediate Machine Learning', fa: 'یادگیری ماشین سطح متوسط', date: '2026-09-17' },
+  { id: 3, en: 'Pandas', fa: 'پانداس', date: '2026-09-20' },
+  { id: 2, en: 'Data Visualization', fa: 'مصورسازی داده', date: '2026-09-20' },
+  { id: 1, en: 'Feature Engineering', fa: 'مهندسی ویژگی', date: '2026-09-20' }
+];
+
 export const t = {
   fa: { name: 'محمد سپهر رمضانی', role: 'برنامه‌نویس پایتون و وب، علاقه‌مند به یادگیری ماشین',
     intro: 'دانش‌آموز سال دوازدهم رشته کامپیوتر و نرم‌افزار. سایت طراحی می‌کنم، با پایتون و FastAPI بک‌اند می‌نویسم و مدل‌های یادگیری ماشین می‌سازم.',
-    nav: { about: 'درباره من', projects: 'پروژه‌ها', contact: 'تماس' }, cta: 'مشاهده پروژه‌ها', cta2: 'تماس با من',
+    nav: { about: 'درباره من', projects: 'پروژه‌ها', certs: 'مدارک', contact: 'تماس' }, certsT: 'مدارک', issuer: 'Kaggle Learn', photos: 'تصویر', close: 'بستن', prev: 'قبلی', next: 'بعدی', cta: 'مشاهده پروژه‌ها', cta2: 'تماس با من',
     aboutT: 'درباره من', skillsT: 'مهارت‌ها', eduT: 'تحصیلات', edu: 'سال دوازدهم، رشته کامپیوتر و نرم‌افزار',
     projectsT: 'پروژه‌ها', all: 'همه', ml: 'یادگیری ماشین', web: 'طراحی وب', live: 'مشاهده سایت',
     contactT: 'تماس با من', contactText: 'برای همکاری یا سؤال، از هر راهی که راحت‌ترید پیام بدهید.', lang: 'English', theme: 'تغییر پوسته' },
   en: { name: 'Mohammad Sepehr Ramzani', role: 'Python & web developer, machine learning enthusiast',
     intro: 'Grade 12 student in Computer & Software. I design websites, write backends with Python and FastAPI, and build machine learning models.',
-    nav: { about: 'About', projects: 'Projects', contact: 'Contact' }, cta: 'View projects', cta2: 'Contact me',
+    nav: { about: 'About', projects: 'Projects', certs: 'Certificates', contact: 'Contact' }, certsT: 'Certificates', issuer: 'Kaggle Learn', photos: 'images', close: 'Close', prev: 'Previous', next: 'Next', cta: 'View projects', cta2: 'Contact me',
     aboutT: 'About me', skillsT: 'Skills', eduT: 'Education', edu: 'Grade 12, Computer & Software',
     projectsT: 'Projects', all: 'All', ml: 'Machine learning', web: 'Web design', live: 'Visit site',
     contactT: 'Contact', contactText: 'For work or questions, message me on whichever channel suits you.', lang: 'فارسی', theme: 'Toggle theme' }
