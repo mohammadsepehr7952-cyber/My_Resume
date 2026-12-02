@@ -65,7 +65,7 @@ export default function App() {
 
   const shown = projects.filter(p => filter === 'all' || p.type === filter);
   const openProject = p => setBox({ start: 0, items: Array.from({ length: p.shots }, (_, k) => ({ src: img(`${p.id}-${k + 1}`), alt: p[lang].title })) });
-  const certItems = certs.map(c => ({ src: img(`cert-${c.id}`), alt: `${c[lang === 'fa' ? 'fa' : 'en']} (${L.issuer})` }));
+  const certItems = certs.map(c => ({ src: img(`cert-${c.id}`), alt: `${c[lang]} (${c.issuer[lang]})` }));
   const fmt = d => new Date(d).toLocaleDateString(lang === 'fa' ? 'fa-IR-u-ca-gregory' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
@@ -119,7 +119,7 @@ export default function App() {
             {shown.map(p => (
               <article key={p.id} className="card">
                 <button className="shot" onClick={() => openProject(p)} aria-label={`${p[lang].title}: ${p.shots} ${L.photos}`}>
-                  <img src={img(`${p.id}-1`)} alt="" loading="lazy" />
+                  <img src={img(`${p.id}-cover`)} alt="" loading="lazy" decoding="async" />
                   <span className="badge"><MdPhotoLibrary aria-hidden="true" /> {p.shots} {L.photos}</span>
                 </button>
                 <div className="body">
@@ -138,9 +138,9 @@ export default function App() {
           <div className="certs">
             {certs.map((c, k) => (
               <button key={c.id} className="cert" onClick={() => setBox({ start: k, items: certItems })}>
-                <img src={img(`cert-${c.id}`)} alt="" loading="lazy" />
+                <img src={img(`cert-${c.id}`)} alt="" loading="lazy" decoding="async" />
                 <span className="cert-t">{c[lang]}</span>
-                <span className="cert-d">{L.issuer} · {fmt(c.date)}</span>
+                <span className="cert-d">{c.issuer[lang]} · {c.date ? fmt(c.date) : c.hours[lang]}</span>
               </button>
             ))}
           </div>

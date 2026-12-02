@@ -9,7 +9,7 @@ export const links = {
   email: 'mailto:mohammadsepehr.7952@gmail.com'
 };
 
-export const skills = ['Python', 'HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress', 'FastAPI', 'scikit-learn', 'XGBoost', 'LightGBM', 'CatBoost', 'Streamlit'];
+export const skills = ['Python', 'HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress', 'FastAPI', 'scikit-learn', 'XGBoost', 'LightGBM', 'CatBoost', 'Streamlit', 'Matplotlib', 'Seaborn', 'Power BI', 'Data Science', 'Random Forest', 'Git & GitHub'];
 
 export const projects = [
   { id: 'wine', type: 'ml', shots: 4, demo: '',
@@ -17,7 +17,7 @@ export const projects = [
     fa: { title: 'تشخیص کیفیت شراب قرمز', text: 'طبقه‌بندی کیفیت شراب بر پایه ۱۱ ویژگی شیمیایی. مقایسه ۹ مدل با تنظیم هایپرپارامتر، مدیریت نامتوازنی کلاس‌ها با SMOTE، مدل‌های Ensemble و Optuna، با اپ تعاملی Streamlit. بهترین مدل: LightGBM با F1 برابر ۰.۷۳.' },
     en: { title: 'Wine Quality (Red)', text: 'Wine quality classifier on 11 physicochemical features. Compares 9 tuned models, handles class imbalance with SMOTE, adds Ensemble models and Optuna, with an interactive Streamlit app. Best model: LightGBM (F1 = 0.73).' } },
   { id: 'breast', type: 'ml', shots: 5, demo: '',
-    tags: ['Python', 'scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit'],
+    tags: ['Python', 'scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit', 'Matplotlib', 'Seaborn', 'Power BI', 'Data Science', 'Random Forest', 'Git & GitHub'],
     fa: { title: 'تشخیص سرطان سینه', text: 'طبقه‌بندی تومور خوش‌خیم و بدخیم بر پایه ۳۰ ویژگی. مقایسه ۸ مدل با GridSearchCV و ارزیابی با AUC و ماتریس درهم‌ریختگی. بهترین مدل: Logistic Regression با AUC برابر ۰.۹۹. پروژه آموزشی است و جایگزین تشخیص پزشکی نیست.' },
     en: { title: 'Breast Cancer Classification', text: 'Classifies tumors as benign or malignant from 30 features. Compares 8 models with GridSearchCV, evaluated by AUC and confusion matrix. Best: Logistic Regression (AUC = 0.99). Educational project, not a medical diagnosis tool.' } },
   { id: 'heart', type: 'ml', shots: 5, demo: '',
@@ -35,13 +35,14 @@ export const projects = [
 ];
 
 export const certs = [
-  { id: 5, en: 'Intro to Machine Learning', fa: 'مقدمه‌ای بر یادگیری ماشین', date: '2026-09-15' },
-  { id: 6, en: 'Python', fa: 'پایتون', date: '2026-09-16' },
-  { id: 4, en: 'Intro to Programming', fa: 'مقدمه‌ای بر برنامه‌نویسی', date: '2026-09-16' },
-  { id: 7, en: 'Intermediate Machine Learning', fa: 'یادگیری ماشین سطح متوسط', date: '2026-09-17' },
-  { id: 3, en: 'Pandas', fa: 'پانداس', date: '2026-09-20' },
-  { id: 2, en: 'Data Visualization', fa: 'مصورسازی داده', date: '2026-09-20' },
-  { id: 1, en: 'Feature Engineering', fa: 'مهندسی ویژگی', date: '2026-09-20' }
+  { id: 8, en: 'Python Programming', fa: 'برنامه‌نویسی پایتون', issuer: { fa: 'مرکز آموزش‌های بین‌المللی IHIM IRAN', en: 'IHIM Iran' }, hours: { fa: '۴۰ ساعت', en: '40 hours' } },
+  { id: 5, en: 'Intro to Machine Learning', fa: 'مقدمه‌ای بر یادگیری ماشین', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-15' },
+  { id: 6, en: 'Python', fa: 'پایتون', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-16' },
+  { id: 4, en: 'Intro to Programming', fa: 'مقدمه‌ای بر برنامه‌نویسی', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-16' },
+  { id: 7, en: 'Intermediate Machine Learning', fa: 'یادگیری ماشین سطح متوسط', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-17' },
+  { id: 3, en: 'Pandas', fa: 'پانداس', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-20' },
+  { id: 2, en: 'Data Visualization', fa: 'مصورسازی داده', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-20' },
+  { id: 1, en: 'Feature Engineering', fa: 'مهندسی ویژگی', issuer: { fa: 'Kaggle Learn', en: 'Kaggle Learn' }, date: '2026-09-20' }
 ];
 
 export const t = {
@@ -60,4 +61,4 @@ export const t = {
 };
 
 // Hero image. When you have a background-removed PNG, put it in public/img, set file to its name and cutout to true.
-export const portrait = { file: 'me-cutout.png', cutout: true };
+export const portrait = { file: 'me-cutout.webp', cutout: true };
