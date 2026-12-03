@@ -69,7 +69,7 @@ export default function App() {
   const [sel, setSel] = useState('wine');
   const wide = useMedia('(min-width: 821px)');
   const still = useMedia('(prefers-reduced-motion: reduce)');
-  const useRing = wide && !still;
+  const useRing = false;
   const L = t[lang];
 
   useEffect(() => {
