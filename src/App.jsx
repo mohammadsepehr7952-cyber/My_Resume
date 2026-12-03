@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp, FaKaggle } from 'react-icons/fa6';
 import { MdEmail, MdDarkMode, MdLightMode, MdClose, MdChevronLeft, MdChevronRight, MdPhotoLibrary } from 'react-icons/md';
-import { links, skills, projects, certs, portrait, t } from './data.js';
+import { links, skills, projects, certs, portrait, rotation, t } from './data.js';
+import CircularCarousel from './components/CircularCarousel.jsx';
 
 const icons = [
   ['github', FaGithub, 'GitHub'], ['linkedin', FaLinkedinIn, 'LinkedIn'], ['kaggle', FaKaggle, 'Kaggle'],
@@ -9,6 +10,16 @@ const icons = [
   ['whatsapp', FaWhatsapp, 'WhatsApp'], ['email', MdEmail, 'Email']
 ];
 const img = name => `${import.meta.env.BASE_URL}img/${name}.webp`;
+function useMedia(q) {
+  const [m, setM] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const f = () => setM(mq.matches);
+    mq.addEventListener('change', f);
+    return () => mq.removeEventListener('change', f);
+  }, [q]);
+  return m;
+}
 const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -55,6 +66,10 @@ export default function App() {
   const [theme, setTheme] = useState(() => read('theme', 'dark'));
   const [filter, setFilter] = useState('all');
   const [box, setBox] = useState(null);
+  const [sel, setSel] = useState('wine');
+  const wide = useMedia('(min-width: 821px)');
+  const still = useMedia('(prefers-reduced-motion: reduce)');
+  const useRing = wide && !still;
   const L = t[lang];
 
   useEffect(() => {
@@ -65,6 +80,8 @@ export default function App() {
 
   const shown = projects.filter(p => filter === 'all' || p.type === filter);
   const openProject = p => setBox({ start: 0, items: Array.from({ length: p.shots }, (_, k) => ({ src: img(`${p.id}-${k + 1}`), alt: p[lang].title })) });
+  const ringItems = rotation.map(([pid, file]) => ({ src: img(file), alt: projects.find(p => p.id === pid)[lang].title }));
+  const cur = projects.find(p => p.id === sel);
   const certItems = certs.map(c => ({ src: img(`cert-${c.id}`), alt: `${c[lang]} (${c.issuer[lang]})` }));
   const fmt = d => new Date(d).toLocaleDateString(lang === 'fa' ? 'fa-IR-u-ca-gregory' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -110,6 +127,23 @@ export default function App() {
 
         <section id="projects" className="wrap block">
           <h2>{L.projectsT}</h2>
+          {useRing ? (
+            <div className="ring">
+              <div className="ring-stage">
+                <CircularCarousel items={ringItems} preset="cylinder" intro="rise" cardWidth={300} aspectRatio={1.6} gap={28} autoplay="drift" speed={9} cornerRadius={14} fadeColor={theme === 'dark' ? '#0B132B' : '#FBF7EF'} onItemClick={(it, i) => setSel(rotation[i][0])} />
+              </div>
+              <p className="ring-hint">{L.hint}</p>
+              <article className="detail">
+                <h3>{cur[lang].title}</h3>
+                <p>{cur[lang].text}</p>
+                <ul className="chips small">{cur.tags.map(x => <li key={x}>{x}</li>)}</ul>
+                <div className="detail-actions">
+                  {cur.demo && <a className="btn primary" href={cur.demo} target="_blank" rel="noopener noreferrer">{L.live}</a>}
+                  <button className="btn" onClick={() => openProject(cur)}>{L.allImages} ({cur.shots})</button>
+                </div>
+              </article>
+            </div>
+          ) : (<>
           <div className="filters" role="group">
             {['all', 'ml', 'web'].map(f => (
               <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{L[f]}</button>
@@ -131,6 +165,7 @@ export default function App() {
               </article>
             ))}
           </div>
+          </>)}
         </section>
 
         <section id="certificates" className="wrap block">
