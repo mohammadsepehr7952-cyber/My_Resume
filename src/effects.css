@@ -1,0 +1,106 @@
+/* ===== Button effects adapted from Uiverse.io (all MIT licensed) =====
+   Primary call-to-action (shine + arrow):
+   From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/rude-wolverine-24
+   MIT License, Copyright (c) satyamchaudharydev (satyam)
+
+   Secondary buttons (fill + ring on hover):
+   From Uiverse.io by Mhyar-nsi - https://uiverse.io/Mhyar-nsi/tiny-wasp-99
+   MIT License, Copyright (c) Mhyar-nsi (Mahyar)
+
+   Lightbox close button (sliding "Go Back"):
+   From Uiverse.io by AKAspidey01 - https://uiverse.io/AKAspidey01/orange-donkey-78
+   MIT License, Copyright (c) AKAspidey01 (Sai Ganesh)
+
+   Lightbox previous / next buttons (3D keys):
+   From Uiverse.io by Z4drus - https://uiverse.io/Z4drus/tough-sloth-76
+   MIT License, Copyright (c) Z4drus (Z4drus)
+*/
+
+/* ---- primary CTA ---- */
+.btn.primary{position:relative;overflow:hidden;gap:10px;justify-content:center;border:3px solid rgba(255,255,255,.3);box-shadow:0 10px 20px rgba(0,0,0,.2);transition:all .3s ease-in-out}
+.cta-icon{width:24px;height:24px;flex:none;transition:transform .3s ease-in-out}
+[dir=rtl] .cta-icon{transform:scaleX(-1)}
+.btn.primary::before{content:"";position:absolute;top:0;left:-100px;width:100px;height:100%;opacity:.6;background-image:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
+@keyframes shine{0%{left:-100px}60%{left:100%}to{left:100%}}
+.btn.primary:active::before{animation:shine 1s ease-out 1}
+.btn.primary:active{transform:scale(.97)}
+@media(hover:hover){
+  .btn.primary:hover{transform:scale(1.05);border-color:rgba(255,255,255,.6)}
+  .btn.primary:hover .cta-icon{transform:translateX(4px)}
+  [dir=rtl] .btn.primary:hover .cta-icon{transform:scaleX(-1) translateX(4px)}
+  .btn.primary:hover::before{animation:shine 1.5s ease-out infinite}
+}
+
+/* ---- secondary buttons ---- */
+.btn:not(.primary),.filters button,.ghost{transition:background-color .3s,color .3s,box-shadow .3s,border-color .3s,transform .2s}
+.btn:not(.primary):active,.filters button:active,.ghost:active{transform:scale(.96)}
+.btn:not(.primary):active,.filters button:not(.on):active,.ghost:active{background:var(--accent);border-color:var(--accent);color:#0B132B;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 37%,transparent)}
+@media(hover:hover){
+  .btn:not(.primary):hover,.filters button:not(.on):hover,.ghost:hover{background:var(--accent);border-color:var(--accent);color:#0B132B;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 37%,transparent)}
+}
+:root[data-theme=light] .btn:not(.primary):hover,:root[data-theme=light] .filters button:not(.on):hover,:root[data-theme=light] .ghost:hover{color:#fff}
+
+/* ---- cards: reveal on scroll, lift on hover, press on tap ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+.reveal.done{transition:opacity .2s,transform .25s ease,border-color .25s,box-shadow .25s}
+.card:active,.cert:active{transform:scale(.985)}
+.shot:active img{transform:scale(1.05)}
+.badge{transition:transform .3s,background .3s}.shot:active .badge{transform:translateY(-3px)}
+@media(hover:hover){
+  .reveal.in.card:hover,.reveal.in.cert:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+}
+
+/* ---- hamburger + floating panel menu ---- */
+.ghost.icon.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-scrim{position:fixed;inset:0;z-index:4;border:0;padding:0;background:rgba(5,9,20,.45);backdrop-filter:blur(3px);animation:fade .2s both}
+.menu-panel{position:fixed;z-index:6;top:70px;inset-inline:14px;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(0,0,0,.75);animation:menuIn .28s cubic-bezier(.22,1,.36,1) both}
+[dir=rtl] .menu-panel{transform-origin:top left}[dir=ltr] .menu-panel{transform-origin:top right}
+.menu-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.menu-panel li a{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border-radius:14px;text-decoration:none;font-size:1.05rem;transition:background .2s,box-shadow .2s}
+.menu-panel li a svg{font-size:22px;opacity:.85;flex:none}
+.menu-panel li a:active{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.menu-panel li a.on{background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 1px var(--accent)}
+.menu-panel .socials{justify-content:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+nav a[aria-current=true]::after{transform:scaleX(1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:820px){.ghost.icon.burger{display:flex}.bar{gap:10px}}
+
+/* ---- lightbox ---- */
+.lightbox{animation:fade .22s ease both}
+.lightbox.out{animation:fadeOut .18s ease both}
+.lightbox figure{animation:pop .32s cubic-bezier(.22,1,.36,1) both;touch-action:pan-y}
+.lightbox.out figure{animation:popOut .18s ease both}
+.lightbox img{animation:slideIn .3s ease both}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popOut{to{opacity:0;transform:scale(.96)}}
+@keyframes slideIn{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
+
+.goback{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:150px;height:48px;border:0;border-radius:16px;background:#F4D6B0;color:#0B132B;font:inherit;font-size:1.05rem;font-weight:600;text-align:center;cursor:pointer;overflow:hidden}
+.goback-block{position:absolute;inset-inline-start:4px;top:4px;z-index:1;height:40px;width:25%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#5BC0DE;transition:width .5s}
+[dir=rtl] .goback-block svg{transform:scaleX(-1)}
+.goback-text{position:relative;z-index:2;display:block;line-height:48px;padding-inline-start:10px}
+.goback:active .goback-block,.goback:focus-visible .goback-block{width:calc(100% - 8px)}
+@media(hover:hover){.goback:hover .goback-block{width:calc(100% - 8px)}}
+
+.btn3d{direction:ltr;-webkit-appearance:none;appearance:none;position:absolute;z-index:3;border-width:0;padding:0 8px;min-width:4em;min-height:4em;box-sizing:border-box;background:transparent;font:inherit;font-size:16px;cursor:pointer;border-radius:20px}
+.btn3d-top{display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:8px 16px;min-height:3.4em;transform:translateY(0);color:#fff;background-image:linear-gradient(145deg,#3A506B,#5BC0DE);text-shadow:0 -1px rgba(0,0,0,.25);border-radius:20px;font-size:1.3em;transition:transform .3s,border-radius .3s,background 10s}
+.btn3d:active .btn3d-top{border-radius:10px 10px 8px 8px/8px;transform:translateY(2px);background-image:linear-gradient(145deg,#5BC0DE,#3A506B)}
+.btn3d-bottom{position:absolute;z-index:1;bottom:4px;left:4px;border-radius:20px;padding-top:6px;width:calc(100% - 8px);height:calc(100% - 10px);background-image:linear-gradient(145deg,#5BC0DE,#3A506B);box-shadow:0 2px 3px 0 rgba(0,0,0,.5);transition:border-radius .2s,padding-top .2s}
+.btn3d-base{position:absolute;z-index:0;top:4px;left:0;border-radius:20px;width:100%;height:calc(100% - 4px);background-color:rgba(255,255,255,.12);box-shadow:0 1px 1px 0 rgba(255,255,255,.35),inset 0 2px 2px rgba(0,0,0,.25);transition:border-radius .2s,padding-top .2s}
+.btn3d:active .btn3d-bottom{border-radius:10px 10px 8px 8px/8px;padding-top:0}
+.btn3d:active .btn3d-base{border-radius:10px 10px 8px 8px/8px}
+.lb-prev{left:12px;top:50%;translate:0 -50%}.lb-next{right:12px;top:50%;translate:0 -50%}
+@media(max-width:820px){.lb-prev,.lb-next{top:auto;bottom:14px;translate:none}.lb-prev{left:calc(50% - 82px)}.lb-next{right:calc(50% - 82px)}}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .btn.primary::before{display:none}
+  .menu-panel,.menu-scrim,.lightbox,.lightbox figure,.lightbox img{animation:none!important}
+}
