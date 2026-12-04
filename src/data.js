@@ -9,6 +9,8 @@ export const links = {
   email: 'mailto:mohammadsepehr.7952@gmail.com'
 };
 
+export const contactLabels = { whatsapp: '+98 911 504 7952', telegram: '@mohmmadsephr', email: 'mohammadsepehr.7952@gmail.com' };
+
 export const skills = ['Python', 'HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress', 'FastAPI', 'scikit-learn', 'XGBoost', 'LightGBM', 'CatBoost', 'Streamlit', 'Matplotlib', 'Seaborn', 'Power BI', 'Data Science', 'Random Forest', 'Git & GitHub'];
 
 export const projects = [
@@ -50,13 +52,13 @@ export const rotation = [['wine', 'rot-1'], ['bafika', 'rot-2'], ['breast', 'rot
 export const t = {
   fa: { name: 'محمد سپهر رمضانی', role: 'برنامه‌نویس پایتون و وب، علاقه‌مند به یادگیری ماشین',
     intro: 'دانش‌آموز سال دوازدهم رشته کامپیوتر و نرم‌افزار. سایت طراحی می‌کنم، با پایتون و FastAPI بک‌اند می‌نویسم و مدل‌های یادگیری ماشین می‌سازم.',
-    nav: { about: 'درباره من', projects: 'پروژه‌ها', certs: 'مدارک', contact: 'تماس' }, certsT: 'مدارک', issuer: 'Kaggle Learn', photos: 'تصویر', close: 'بستن', hint: 'روی هر کارت کلیک کنید تا جزئیاتش را ببینید', allImages: 'مشاهده همه تصاویر', prev: 'قبلی', next: 'بعدی', cta: 'مشاهده پروژه‌ها', cta2: 'تماس با من',
+    nav: { about: 'درباره من', projects: 'پروژه‌ها', certs: 'مدارک', contact: 'تماس' }, certsT: 'مدارک', issuer: 'Kaggle Learn', photos: 'تصویر', close: 'بستن', emailLbl: 'ایمیل', hint: 'روی هر کارت کلیک کنید تا جزئیاتش را ببینید', allImages: 'مشاهده همه تصاویر', prev: 'قبلی', next: 'بعدی', cta: 'مشاهده پروژه‌ها', cta2: 'تماس با من',
     aboutT: 'درباره من', skillsT: 'مهارت‌ها', eduT: 'تحصیلات', edu: 'سال دوازدهم، رشته کامپیوتر و نرم‌افزار',
     projectsT: 'پروژه‌ها', all: 'همه', ml: 'یادگیری ماشین', web: 'طراحی وب', live: 'مشاهده سایت',
     contactT: 'تماس با من', contactText: 'برای همکاری یا سؤال، از هر راهی که راحت‌ترید پیام بدهید.', lang: 'English', theme: 'تغییر پوسته' },
   en: { name: 'Mohammad Sepehr Ramzani', role: 'Python & web developer, machine learning enthusiast',
     intro: 'Grade 12 student in Computer & Software. I design websites, write backends with Python and FastAPI, and build machine learning models.',
-    nav: { about: 'About', projects: 'Projects', certs: 'Certificates', contact: 'Contact' }, certsT: 'Certificates', issuer: 'Kaggle Learn', photos: 'images', close: 'Close', hint: 'Click a card to see its details', allImages: 'View all images', prev: 'Previous', next: 'Next', cta: 'View projects', cta2: 'Contact me',
+    nav: { about: 'About', projects: 'Projects', certs: 'Certificates', contact: 'Contact' }, certsT: 'Certificates', issuer: 'Kaggle Learn', photos: 'images', close: 'Close', emailLbl: 'Email', hint: 'Click a card to see its details', allImages: 'View all images', prev: 'Previous', next: 'Next', cta: 'View projects', cta2: 'Contact me',
     aboutT: 'About me', skillsT: 'Skills', eduT: 'Education', edu: 'Grade 12, Computer & Software',
     projectsT: 'Projects', all: 'All', ml: 'Machine learning', web: 'Web design', live: 'Visit site',
     contactT: 'Contact', contactText: 'For work or questions, message me on whichever channel suits you.', lang: 'فارسی', theme: 'Toggle theme' }

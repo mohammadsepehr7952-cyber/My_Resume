@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp, FaKaggle } from 'react-icons/fa6';
-import { MdEmail, MdDarkMode, MdLightMode, MdPhotoLibrary, MdPerson, MdFolderOpen, MdWorkspacePremium } from 'react-icons/md';
-import { links, skills, projects, certs, portrait, rotation, t } from './data.js';
+import { MdEmail, MdDarkMode, MdLightMode, MdPhotoLibrary, MdMenu } from 'react-icons/md';
+import { links, contactLabels, skills, projects, certs, portrait, rotation, t } from './data.js';
 import CircularCarousel from './components/CircularCarousel.jsx';
 
 const icons = [
@@ -54,31 +54,81 @@ function useMedia(q) {
   return m;
 }
 
+function BgVideo() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const c = navigator.connection;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')))) return undefined;
+    const go = () => setOn(true);
+    const start = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200));
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
+  }, []);
+  const base = import.meta.env.BASE_URL;
+  return (
+    <>
+      <div className="bg" aria-hidden="true" style={{ backgroundImage: `url(${base}img/bg-poster.webp)` }}>
+        {on && (
+          <video
+            src={`${base}bg.mp4`}
+            autoPlay muted loop playsInline preload="auto" tabIndex={-1}
+            ref={el => { if (el) el.muted = true; }}
+            onPlaying={e => e.currentTarget.classList.add('on')}
+          />
+        )}
+      </div>
+      <div className="bg-shade" aria-hidden="true" />
+    </>
+  );
+}
+
 function Lightbox({ items, start, onClose, L }) {
   const [i, setI] = useState(start);
   const [out, setOut] = useState(false);
   const touch = useRef(null);
+  const popped = useRef(false);
   const n = items.length;
   const go = d => setI(v => (v + d + n) % n);
   const close = () => { setOut(true); setTimeout(onClose, 180); };
   useEffect(() => {
+    const y = window.scrollY, bd = document.body, h = document.documentElement;
+    const prev = { p: bd.style.position, t: bd.style.top, w: bd.style.width, o: bd.style.overflow, sb: h.style.scrollBehavior };
+    h.style.scrollBehavior = 'auto';
+    bd.style.position = 'fixed'; bd.style.top = `-${y}px`; bd.style.width = '100%'; bd.style.overflow = 'hidden';
+    history.pushState({ lb: true }, '');
     const key = e => {
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === 'ArrowRight') go(1);
     };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const pop = () => { popped.current = true; close(); };
     window.addEventListener('keydown', key);
-    return () => { window.removeEventListener('keydown', key); document.body.style.overflow = prev; };
+    window.addEventListener('popstate', pop);
+    return () => {
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('popstate', pop);
+      bd.style.position = prev.p; bd.style.top = prev.t; bd.style.width = prev.w; bd.style.overflow = prev.o;
+      window.scrollTo(0, y); h.style.scrollBehavior = prev.sb;
+      if (!popped.current && history.state && history.state.lb) history.back();
+    };
   }, []);
   const arrow = (cls, label, glyph, d) => (
     <button className={`btn3d ${cls}`} onClick={e => { e.stopPropagation(); go(d); }} aria-label={label}>
-      <span className="btn3d-top">{glyph}</span><span className="btn3d-bottom" /><span className="btn3d-base" />
+      <span className="btn3d-top">{glyph}</span><span className="btn3d-bottom" />
     </button>
   );
   return (
-    <div className={`lightbox${out ? ' out' : ''}`} role="dialog" aria-modal="true" aria-label={items[i].alt} onClick={close}>
+    <div
+      className={`lightbox${out ? ' out' : ''}`} role="dialog" aria-modal="true" aria-label={items[i].alt} onClick={close}
+      onTouchStart={e => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={e => {
+        if (touch.current === null) return;
+        const dx = e.changedTouches[0].clientX - touch.current;
+        touch.current = null;
+        if (n > 1 && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      }}
+    >
       <button className="goback" onClick={e => { e.stopPropagation(); close(); }} aria-label={L.close} autoFocus>
         <span className="goback-block">
           <svg viewBox="0 0 1024 1024" height="25" width="25" aria-hidden="true">
@@ -89,16 +139,7 @@ function Lightbox({ items, start, onClose, L }) {
         <span className="goback-text">{L.close}</span>
       </button>
       {n > 1 && arrow('lb-prev', L.prev, '\u276E', -1)}
-      <figure
-        onClick={e => e.stopPropagation()}
-        onTouchStart={e => { touch.current = e.touches[0].clientX; }}
-        onTouchEnd={e => {
-          if (touch.current === null) return;
-          const dx = e.changedTouches[0].clientX - touch.current;
-          touch.current = null;
-          if (n > 1 && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-        }}
-      >
+      <figure onClick={e => e.stopPropagation()}>
         <img key={i} src={items[i].src} alt={items[i].alt} />
         <figcaption>{items[i].alt} <span>{i + 1} / {n}</span></figcaption>
       </figure>
@@ -126,7 +167,7 @@ export default function App() {
     write('lang', lang); write('theme', theme);
   }, [lang, theme]);
 
-  const secs = [['about', 'about', MdPerson], ['projects', 'projects', MdFolderOpen], ['certificates', 'certs', MdWorkspacePremium], ['contact', 'contact', MdEmail]];
+  const secs = [['about', 'about'], ['projects', 'projects'], ['certificates', 'certs'], ['contact', 'contact']];
   useEffect(() => {
     const els = secs.map(([id]) => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
@@ -149,6 +190,7 @@ export default function App() {
 
   return (
     <>
+      <BgVideo />
       <header className="bar">
         <a className="brand" href="#top">MSR</a>
         <nav aria-label="Main">
@@ -159,24 +201,29 @@ export default function App() {
           <button className="ghost icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={L.theme} title={L.theme}>
             {theme === 'dark' ? <MdLightMode aria-hidden="true" /> : <MdDarkMode aria-hidden="true" />}
           </button>
-          <button className="ghost icon burger" aria-label="Menu" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(v => !v)}>
-            <span /><span /><span />
+          <button className="menu-toggle" aria-label="Menu" aria-expanded={menu} aria-controls="mnavCard" onClick={() => setMenu(v => !v)}>
+            <MdMenu aria-hidden="true" />
           </button>
         </div>
       </header>
-      {menu && !wide && (
-        <>
-          <button className="menu-scrim" aria-label={L.close} tabIndex={-1} onClick={() => setMenu(false)} />
-          <div id="mobile-menu" className="menu-panel" role="dialog" aria-label="Menu">
-            <ul>
-              {secs.map(([id, key, Icon]) => (
-                <li key={id}><a href={`#${id}`} className={active === id ? 'on' : ''} aria-current={active === id ? 'true' : undefined} onClick={() => setMenu(false)}><Icon aria-hidden="true" />{L.nav[key]}</a></li>
-              ))}
-            </ul>
-            <Socials />
-          </div>
-        </>
-      )}
+      <div className={`mnav-overlay${menu ? ' show' : ''}`} aria-hidden="true" onClick={() => setMenu(false)} onWheel={() => setMenu(false)} onTouchMove={() => setMenu(false)} />
+      <div id="mnavCard" className={`mnav-card${menu ? ' show' : ''}`} role="dialog" aria-label="Menu" onClick={e => { if (e.target.closest('a')) setMenu(false); }}>
+        <div className="mnav-head">
+          <div className="brand">MSR</div>
+          <button className="mnav-close" onClick={() => setMenu(false)} aria-label={L.close}>&times;</button>
+        </div>
+        <div className="mnav-sep" />
+        {secs.map(([id, key], k) => (
+          <a key={id} href={`#${id}`} className="mnav-item mnav-link" style={{ '--i': k }} aria-current={active === id ? 'true' : undefined}>{L.nav[key]}</a>
+        ))}
+        <div className="mnav-sep mnav-sep-2" />
+        {[['whatsapp', FaWhatsapp, 'WhatsApp'], ['telegram', FaTelegram, 'Telegram'], ['email', MdEmail, L.emailLbl]].filter(([k]) => links[k]).map(([k, Icon, label], j) => (
+          <a key={k} href={links[k]} className="mnav-item mnav-contact" style={{ '--i': secs.length + j }} target={k === 'email' ? undefined : '_blank'} rel="noopener noreferrer">
+            <span className="mnav-ic"><Icon aria-hidden="true" /></span>
+            <span className="mnav-ct"><small>{label}</small><b>{contactLabels[k]}</b></span>
+          </a>
+        ))}
+      </div>
 
       <main id="top">
         <section className="hero wrap">
