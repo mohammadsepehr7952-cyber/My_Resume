@@ -56,9 +56,10 @@ function useMedia(q) {
 
 function BgVideo() {
   const [on, setOn] = useState(false);
+  const phone = useMedia('(max-width: 820px)');
   useEffect(() => {
     const c = navigator.connection;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')))) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData)) return undefined;
     const go = () => setOn(true);
     const start = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200));
     if (document.readyState === 'complete') start();
@@ -66,14 +67,25 @@ function BgVideo() {
     return () => window.removeEventListener('load', start);
   }, []);
   const base = import.meta.env.BASE_URL;
+  const poster = phone ? 'bg-poster-m.webp' : 'bg-poster.webp';
   return (
     <>
-      <div className="bg" aria-hidden="true" style={{ backgroundImage: `url(${base}img/bg-poster.webp)` }}>
+      <div className="bg" aria-hidden="true" style={{ backgroundImage: `url(${base}img/${poster})` }}>
         {on && (
           <video
-            src={`${base}bg.mp4`}
+            key={phone ? 'm' : 'd'}
+            src={`${base}${phone ? 'bg-m.mp4' : 'bg.mp4'}`}
             autoPlay muted loop playsInline preload="auto" tabIndex={-1}
-            ref={el => { if (el) el.muted = true; }}
+            ref={el => {
+              if (!el) return;
+              el.muted = true;
+              const p = el.play();
+              if (p && p.catch) p.catch(() => {
+                const retry = () => el.play().catch(() => {});
+                window.addEventListener('touchstart', retry, { once: true, passive: true });
+                window.addEventListener('click', retry, { once: true });
+              });
+            }}
             onPlaying={e => e.currentTarget.classList.add('on')}
           />
         )}
@@ -300,7 +312,7 @@ export default function App() {
               <Reveal as="button" key={c.id} delay={(k % 4) * 80} className="cert" onClick={() => setBox({ start: k, items: certItems })}>
                 <img src={img(`cert-${c.id}`)} alt="" loading="lazy" decoding="async" />
                 <span className="cert-t">{c[lang]}</span>
-                <span className="cert-d">{c.issuer[lang]} · {c.date ? fmt(c.date) : c.hours[lang]}</span>
+                <span className="cert-d"><bdi>{c.issuer[lang]}</bdi> · <bdi>{c.date ? fmt(c.date) : c.hours[lang]}</bdi></span>
               </Reveal>
             ))}
           </div>

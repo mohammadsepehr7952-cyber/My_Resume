@@ -125,6 +125,6 @@ html{scrollbar-gutter:stable}
 .bg{position:fixed;inset:0;z-index:-2;background:#0B132B center/cover no-repeat}
 .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .bg video.on{opacity:1}
-.bg-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,19,43,.74),rgba(11,19,43,.84))}
+.bg-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,19,43,.46),rgba(11,19,43,.62))}
 :root[data-theme=light] .bg-shade{background:rgba(251,247,239,.9)}
 .mnav-contact[href^="mailto"] b{font-size:.74rem;overflow-wrap:normal}
