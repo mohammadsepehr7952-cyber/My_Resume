@@ -204,7 +204,7 @@ export default function App() {
     <>
       <BgVideo />
       <header className="bar">
-        <a className="brand" href="#top">MSR</a>
+        <a className="brand" href="#top" aria-label="MSR"><img className="logo" src={img('logo')} alt="MSR" width="46" height="44" /></a>
         <nav aria-label="Main">
           {secs.map(([id, key]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{L.nav[key]}</a>)}
         </nav>
@@ -218,7 +218,7 @@ export default function App() {
       <div className={`mnav-overlay${menu ? ' show' : ''}`} aria-hidden="true" onClick={() => setMenu(false)} onWheel={() => setMenu(false)} onTouchMove={() => setMenu(false)} />
       <div id="mnavCard" className={`mnav-card${menu ? ' show' : ''}`} role="dialog" aria-label="Menu" onClick={e => { if (e.target.closest('a')) setMenu(false); }}>
         <div className="mnav-head">
-          <div className="brand">MSR</div>
+          <div className="brand"><img className="logo" src={img('logo')} alt="MSR" width="46" height="44" /></div>
           <button className="mnav-close" onClick={() => setMenu(false)} aria-label={L.close}>&times;</button>
         </div>
         <div className="mnav-sep" />

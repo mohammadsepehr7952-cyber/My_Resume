@@ -134,3 +134,11 @@ button.btn.primary{background:linear-gradient(#171c52,#171c52) padding-box,linea
 .btn.primary::before{opacity:.35}
 @media(hover:hover){.btn.primary:hover{border-color:transparent;box-shadow:0 0 28px -4px rgba(103,200,232,.55)}}
 .filters .on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#0B132B}
+
+/* ---- logo + one-line social buttons ---- */
+.brand{display:inline-flex;align-items:center}
+.logo{display:block;height:44px;width:auto;object-fit:contain}
+.mnav-head .logo{height:40px}
+.socials{flex-wrap:nowrap;gap:clamp(4px,1.6vw,10px)}
+.socials li{flex:0 1 44px;min-width:0}
+.socials a{width:100%;height:auto;aspect-ratio:1/1;font-size:clamp(16px,4.6vw,20px)}
