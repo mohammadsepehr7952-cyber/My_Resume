@@ -38,7 +38,6 @@
 @media(hover:hover){
   .btn:not(.primary):hover,.filters button:not(.on):hover,.ghost:hover{background:var(--accent);border-color:var(--accent);color:#0B132B;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 37%,transparent)}
 }
-:root[data-theme=light] .btn:not(.primary):hover,:root[data-theme=light] .filters button:not(.on):hover,:root[data-theme=light] .ghost:hover{color:#fff}
 
 /* ---- cards: reveal on scroll, lift on hover, press on tap ---- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
@@ -95,16 +94,16 @@ nav a[aria-current=true]::after{transform:scaleX(1)}
 @keyframes slideIn{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
 
 .goback{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:150px;height:48px;border:0;border-radius:16px;background:#F4D6B0;color:#0B132B;font:inherit;font-size:1.05rem;font-weight:600;text-align:center;cursor:pointer;overflow:hidden}
-.goback-block{position:absolute;inset-inline-start:4px;top:4px;z-index:1;height:40px;width:25%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#5BC0DE;transition:width .5s}
+.goback-block{position:absolute;inset-inline-start:4px;top:4px;z-index:1;height:40px;width:25%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#A78BFA,#67C8E8);transition:width .5s}
 [dir=rtl] .goback-block svg{transform:scaleX(-1)}
 .goback-text{position:relative;z-index:2;display:block;line-height:48px;padding-inline-start:10px}
 .goback:active .goback-block,.goback:focus-visible .goback-block{width:calc(100% - 8px)}
 @media(hover:hover){.goback:hover .goback-block{width:calc(100% - 8px)}}
 
 .btn3d{direction:ltr;-webkit-appearance:none;appearance:none;position:absolute;z-index:3;border-width:0;padding:0 8px;min-width:4em;min-height:4em;box-sizing:border-box;background:transparent;font:inherit;font-size:16px;cursor:pointer;border-radius:20px}
-.btn3d-top{display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:8px 16px;min-height:3.4em;transform:translateY(0);color:#fff;background-image:linear-gradient(145deg,#3A506B,#5BC0DE);text-shadow:0 -1px rgba(0,0,0,.25);border-radius:20px;font-size:1.3em;transition:transform .3s,border-radius .3s,background 10s}
-.btn3d:active .btn3d-top{border-radius:10px 10px 8px 8px/8px;transform:translateY(2px);background-image:linear-gradient(145deg,#5BC0DE,#3A506B)}
-.btn3d-bottom{position:absolute;z-index:1;bottom:4px;left:4px;border-radius:20px;padding-top:6px;width:calc(100% - 8px);height:calc(100% - 10px);background-image:linear-gradient(145deg,#5BC0DE,#3A506B);box-shadow:0 2px 3px 0 rgba(0,0,0,.5);transition:border-radius .2s,padding-top .2s}
+.btn3d-top{display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:8px 16px;min-height:3.4em;transform:translateY(0);color:#fff;background-image:linear-gradient(145deg,#8B6CFF,#67C8E8);text-shadow:0 -1px rgba(0,0,0,.25);border-radius:20px;font-size:1.3em;transition:transform .3s,border-radius .3s,background 10s}
+.btn3d:active .btn3d-top{border-radius:10px 10px 8px 8px/8px;transform:translateY(2px);background-image:linear-gradient(145deg,#67C8E8,#8B6CFF)}
+.btn3d-bottom{position:absolute;z-index:1;bottom:4px;left:4px;border-radius:20px;padding-top:6px;width:calc(100% - 8px);height:calc(100% - 10px);background-image:linear-gradient(145deg,#67C8E8,#8B6CFF);box-shadow:0 2px 3px 0 rgba(0,0,0,.5);transition:border-radius .2s,padding-top .2s}
 .btn3d-base-unused{position:absolute;z-index:0;top:4px;left:0;border-radius:20px;width:100%;height:calc(100% - 4px);background-color:rgba(255,255,255,.12);box-shadow:0 1px 1px 0 rgba(255,255,255,.35),inset 0 2px 2px rgba(0,0,0,.25);transition:border-radius .2s,padding-top .2s}
 .btn3d:active .btn3d-bottom{border-radius:10px 10px 8px 8px/8px;padding-top:0}
 .btn3d:active .btn3d-base-unused{border-radius:10px 10px 8px 8px/8px}
@@ -126,5 +125,12 @@ html{scrollbar-gutter:stable}
 .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .bg video.on{opacity:1}
 .bg-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,19,43,.46),rgba(11,19,43,.62))}
-:root[data-theme=light] .bg-shade{background:rgba(251,247,239,.9)}
 .mnav-contact[href^="mailto"] b{font-size:.74rem;overflow-wrap:normal}
+
+/* ---- palette: violet + cyan, taken from the video background ---- */
+.arch{border:6px solid transparent;background:linear-gradient(160deg,var(--arch),#141a4a) padding-box,linear-gradient(135deg,var(--g1),var(--g2)) border-box;background-origin:border-box;box-shadow:0 0 44px -10px rgba(167,139,250,.6),0 30px 60px -30px rgba(0,0,0,.65)}
+.btn.primary{color:var(--text);border:2px solid transparent;background:linear-gradient(#171c52,#171c52) padding-box,linear-gradient(135deg,var(--g1),var(--g2)) border-box;box-shadow:0 10px 24px -10px rgba(167,139,250,.55)}
+button.btn.primary{background:linear-gradient(#171c52,#171c52) padding-box,linear-gradient(135deg,var(--g1),var(--g2)) border-box}
+.btn.primary::before{opacity:.35}
+@media(hover:hover){.btn.primary:hover{border-color:transparent;box-shadow:0 0 28px -4px rgba(103,200,232,.55)}}
+.filters .on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#0B132B}

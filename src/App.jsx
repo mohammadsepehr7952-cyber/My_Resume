@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaGithub, FaLinkedinIn, FaInstagram, FaTelegram, FaWhatsapp, FaKaggle } from 'react-icons/fa6';
-import { MdEmail, MdDarkMode, MdLightMode, MdPhotoLibrary, MdMenu } from 'react-icons/md';
+import { MdEmail, MdPhotoLibrary, MdMenu } from 'react-icons/md';
 import { links, contactLabels, skills, projects, certs, portrait, rotation, t } from './data.js';
 import CircularCarousel from './components/CircularCarousel.jsx';
 
@@ -162,7 +162,7 @@ function Lightbox({ items, start, onClose, L }) {
 
 export default function App() {
   const [lang, setLang] = useState(() => read('lang', 'fa'));
-  const [theme, setTheme] = useState(() => read('theme', 'dark'));
+  const theme = 'dark';
   const [filter, setFilter] = useState('all');
   const [box, setBox] = useState(null);
   const [sel, setSel] = useState('wine');
@@ -176,7 +176,7 @@ export default function App() {
   useEffect(() => {
     const d = document.documentElement;
     d.lang = lang; d.dir = lang === 'fa' ? 'rtl' : 'ltr'; d.dataset.theme = theme;
-    write('lang', lang); write('theme', theme);
+    write('lang', lang);
   }, [lang, theme]);
 
   const secs = [['about', 'about'], ['projects', 'projects'], ['certificates', 'certs'], ['contact', 'contact']];
@@ -210,9 +210,6 @@ export default function App() {
         </nav>
         <div className="tools">
           <button className="ghost" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>{L.lang}</button>
-          <button className="ghost icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={L.theme} title={L.theme}>
-            {theme === 'dark' ? <MdLightMode aria-hidden="true" /> : <MdDarkMode aria-hidden="true" />}
-          </button>
           <button className="menu-toggle" aria-label="Menu" aria-expanded={menu} aria-controls="mnavCard" onClick={() => setMenu(v => !v)}>
             <MdMenu aria-hidden="true" />
           </button>
