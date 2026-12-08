@@ -172,6 +172,7 @@ export default function App() {
   const still = useMedia('(prefers-reduced-motion: reduce)');
   const useRing = false;
   const L = t[lang];
+  const stem = portrait.file.replace(/\.webp$/, '');
 
   useEffect(() => {
     const d = document.documentElement;
@@ -247,7 +248,12 @@ export default function App() {
             <Socials />
           </div>
           <div className={`arch${portrait.cutout ? ' cutout' : ''}`} data-enter>
-            <img src={`${import.meta.env.BASE_URL}img/${portrait.file}`} alt={L.name} width="400" height="500" />
+            <img
+              src={`${import.meta.env.BASE_URL}img/${stem}-480.webp`}
+              srcSet={[320, 480, 720].map(w => `${import.meta.env.BASE_URL}img/${stem}-${w}.webp ${w}w`).join(', ')}
+              sizes="(max-width: 820px) 280px, 360px"
+              alt={L.name} width="400" height="500" fetchpriority="high" decoding="async"
+            />
           </div>
         </section>
 
@@ -307,7 +313,7 @@ export default function App() {
           <div className="certs">
             {certs.map((c, k) => (
               <Reveal as="button" key={c.id} delay={(k % 4) * 80} className="cert" onClick={() => setBox({ start: k, items: certItems })}>
-                <img src={img(`cert-${c.id}`)} alt="" loading="lazy" decoding="async" />
+                <img src={img(`cert-${c.id}-s`)} alt="" loading="lazy" decoding="async" />
                 <span className="cert-t">{c[lang]}</span>
                 <span className="cert-d"><bdi>{c.issuer[lang]}</bdi> · <bdi>{c.date ? fmt(c.date) : c.hours[lang]}</bdi></span>
               </Reveal>
